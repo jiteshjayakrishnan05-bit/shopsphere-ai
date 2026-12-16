@@ -8,11 +8,16 @@
     "start": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test --project=desktop --project=mobile",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test:a11y": "vitest run tests/a11y",
+    "screenshots": "playwright test --project=screenshots",
+    "e2e:install": "playwright install chromium",
+    "test:all": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.79.0",
     "next": "^16.4.6",
@@ -22,12 +27,18 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
     "@vitejs/plugin-react": "^6.3.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
