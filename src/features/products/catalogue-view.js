@@ -8,7 +8,7 @@ import { useCatalogueSource } from "@/hooks/use-catalogue-source";
 import { ProductCard } from "@/components/products/product-card";
 import { ProductCardSkeleton } from "@/components/feedback/skeleton";
 import { ErrorState } from "@/components/feedback/error-state";
-import { applyCatalogue, filterProducts, getFacets } from "./catalogue-filter";
+import { applyCatalogue, getFacets } from "./catalogue-filter";
 import { countActiveFilters } from "./catalogue-params";
 import { useCatalogueParams } from "./use-catalogue-params";
 import { FilterPanel } from "./filter-panel";
@@ -81,6 +81,8 @@ export function CatalogueView({ source, title, subtitle }) {
           </aside>
 
           <section aria-label="Results" id="results">
+            {/* Keeps heading levels in order on phones, where the sidebar with the "Filters" heading is hidden. */}
+            <h2 className="sr-only">Products</h2>
             {isRefetchError && (
               <div role="status" className="mb-4 flex items-center gap-2 rounded-md border border-line bg-surface-muted px-3 py-2 text-sm">
                 <WifiOff className="h-4 w-4" aria-hidden="true" />

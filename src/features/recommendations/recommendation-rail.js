@@ -4,6 +4,7 @@ import { ProductCard } from "@/components/products/product-card";
 import { ProductCardSkeleton, Skeleton } from "@/components/feedback/skeleton";
 import { useRecommendations } from "@/hooks/use-recommendations";
 import { useRecAnalyticsStore } from "@/store";
+import { STRATEGY_LABELS } from "@/services/recommendation/recommendation-strategies";
 import { useImpressionOnce } from "./use-rail-tracking";
 
 /**
@@ -20,7 +21,7 @@ export function RecommendationRail({ strategy, seed = null, category = null, lim
 
   if (isLoading) {
     return (
-      <section className={className} aria-busy="true" aria-label="Loading recommendations">
+      <section className={className} aria-busy="true" aria-label={`Loading recommendations: ${STRATEGY_LABELS[strategy] ?? strategy}`}>
         <Skeleton className="h-6 w-56" />
         <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
           {Array.from({ length: Math.min(limit, 4) }, (_, i) => (

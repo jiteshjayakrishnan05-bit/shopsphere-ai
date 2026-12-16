@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Eye, Heart, Scale, ShoppingCart, Star } from "lucide-react";
 import { formatPrice, formatCategory } from "@/lib/formatters";
 import { selectProductQuantity, useCartStore, useCompareStore, useWishlistStore } from "@/store";
 import { MAX_COMPARE } from "@/store/compare-store";
 import { getVariantConfig } from "@/features/products/variants";
-import { QuickView } from "./quick-view";
+import { ProductImage } from "@/components/common/product-image";
+// Quick View is only needed when a shopper opens it, so it loads as a separate chunk.
+const QuickView = lazy(() => import("./quick-view").then((m) => ({ default: m.QuickView })));
 import { cn } from "@/lib/utils";
 
 const iconBtn = "grid h-9 w-9 place-items-center rounded-full bg-surface/90 shadow-card hover:bg-surface";
@@ -58,16 +59,7 @@ export function ProductCard({ product, priority = false, reason = null }) {
       <div className="relative">
         <Link href={`/products/${product.id}`} className="block" aria-label={product.title}>
           <div className="relative aspect-square overflow-hidden rounded-lg bg-surface-muted">
-            {product.thumbnail && (
-              <Image
-                src={product.thumbnail}
-                alt=""
-                fill
-                sizes="(min-width: 1536px) 18vw, (min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                className="object-contain"
-                priority={priority}
-              />
-            )}
+            <ProductImage src={product.thumbnail} sizes="(min-width: 1536px) 18vw, (min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" priority={priority} />
             {product.discountPercentage > 0 && (
               <span className="absolute left-2 top-2 rounded bg-brand-600 px-1.5 py-0.5 text-xs font-medium text-white">
                 {product.discountPercentage}% off
@@ -124,14 +116,9 @@ export function ProductCard({ product, priority = false, reason = null }) {
       {compareNote && <p className="text-center text-xs text-danger">{compareNote}</p>}
 
       {quickView && (
-        <QuickView
-          product={product}
-          hasOptions={hasOptions}
-          canAdd={canAdd}
-          atLimit={atLimit}
-          onAdd={handleAdd}
-          onClose={() => setQuickView(false)}
-        />
+        <Suspense fallback={null}>
+          <QuickView product={product} hasOptions={hasOptions} canAdd={canAdd} atLimit={atLimit} onAdd={handleAdd} onClose={() => setQuickView(false)} />
+        </Suspense>
       )}
     </article>
   );

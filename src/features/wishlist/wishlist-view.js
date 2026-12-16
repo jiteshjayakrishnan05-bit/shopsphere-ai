@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Heart, Trash2 } from "lucide-react";
 import { useProductsByIds } from "@/hooks/use-products";
@@ -9,6 +8,7 @@ import { useCartStore, useWishlistStore } from "@/store";
 import { getVariantConfig } from "@/features/products/variants";
 import { formatCategory, formatPrice } from "@/lib/formatters";
 import { Skeleton } from "@/components/feedback/skeleton";
+import { ProductImage } from "@/components/common/product-image";
 import { ErrorState } from "@/components/feedback/error-state";
 import { RecommendationRail } from "@/features/recommendations/recommendation-rail";
 import { STRATEGY } from "@/services/recommendation/recommendation-strategies";
@@ -72,8 +72,8 @@ export function WishlistView() {
             const hasOptions = Boolean(getVariantConfig(p));
             return (
               <li key={id} className="flex gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-4">
-                <Link href={`/products/${p.id}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
-                  {p.thumbnail && <Image src={p.thumbnail} alt="" fill sizes="96px" className="object-contain" />}
+                <Link href={`/products/${p.id}`} aria-hidden="true" tabIndex={-1} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
+                  <ProductImage src={p.thumbnail} sizes="96px" />
                 </Link>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs text-ink-soft">{formatCategory(p.category)}</p>

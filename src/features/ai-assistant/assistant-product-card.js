@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ShoppingCart, Star } from "lucide-react";
 import { formatPrice } from "@/lib/formatters";
 import { selectProductQuantity, useCartStore } from "@/store";
 import { getVariantConfig } from "@/features/products/variants";
+import { ProductImage } from "@/components/common/product-image";
 
 /** Compact product card for chat. The number lets the shopper say "more like the second one". */
 export function AssistantProductCard({ product, index, onNavigate }) {
@@ -21,7 +21,7 @@ export function AssistantProductCard({ product, index, onNavigate }) {
         {index}
       </span>
       <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-surface-muted">
-        {product.thumbnail && <Image src={product.thumbnail} alt="" fill sizes="56px" className="object-contain" />}
+        <ProductImage src={product.thumbnail} sizes="56px" />
       </div>
       <div className="min-w-0 flex-1">
         <Link href={`/products/${product.id}`} onClick={onNavigate} className="line-clamp-2 text-sm font-medium hover:underline">

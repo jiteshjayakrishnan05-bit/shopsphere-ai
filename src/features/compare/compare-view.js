@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Scale, X } from "lucide-react";
 import { useProductsByIds } from "@/hooks/use-products";
@@ -8,6 +7,7 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { useCompareStore } from "@/store";
 import { formatCategory, formatPrice, truncate } from "@/lib/formatters";
 import { Skeleton } from "@/components/feedback/skeleton";
+import { ProductImage } from "@/components/common/product-image";
 
 const dims = (p) => {
   const d = p.raw?.dimensions;
@@ -75,8 +75,8 @@ export function CompareView() {
                       <Skeleton className="h-40 w-full" />
                     ) : p ? (
                       <>
-                        <Link href={`/products/${p.id}`} className="relative mx-auto block h-32 w-32 overflow-hidden rounded-lg bg-surface-muted">
-                          {p.thumbnail && <Image src={p.thumbnail} alt="" fill sizes="128px" className="object-contain" />}
+                        <Link href={`/products/${p.id}`} aria-hidden="true" tabIndex={-1} className="relative mx-auto block h-32 w-32 overflow-hidden rounded-lg bg-surface-muted">
+                          <ProductImage src={p.thumbnail} sizes="128px" />
                         </Link>
                         <Link href={`/products/${p.id}`} className="mt-2 block font-medium hover:underline">
                           {p.title}

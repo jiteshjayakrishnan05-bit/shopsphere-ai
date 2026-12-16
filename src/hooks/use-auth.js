@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback } from "react";
-import { useAuthStore, useUsersStore } from "@/store";
+import { useCallback, useMemo } from "react";
+import { useAuthStore, useProfileStore, useUsersStore } from "@/store";
 import { useHydrated } from "./use-hydrated";
 import { authenticate, registerUser } from "@/services/api/auth-api";
 
@@ -11,9 +11,11 @@ export function useAuth() {
   const setSession = useAuthStore((s) => s.setSession);
   const clearSession = useAuthStore((s) => s.logout);
   const hydrated = useHydrated();
+  const override = useProfileStore((s) => (session ? s.profiles[String(session.user.id)] : undefined));
 
   const isAuthenticated = hydrated && Boolean(session) && session.expiresAt > Date.now();
-  const user = isAuthenticated ? session.user : null;
+  // The signed-in user, with any profile edits (name, phone, photo) applied on top.
+  const user = useMemo(() => (isAuthenticated ? { ...session.user, ...override } : null), [isAuthenticated, session, override]);
 
   const login = useCallback(
     async (email, password) => {

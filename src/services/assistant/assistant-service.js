@@ -4,7 +4,7 @@ import { serializeCatalogueParams } from "@/features/products/catalogue-params";
 import { getRecommendations } from "@/services/recommendation/recommendation-service";
 import { STRATEGY } from "@/services/recommendation/recommendation-strategies";
 import { CATEGORY_DEFS, STARTER_PROMPTS } from "./category-lexicon";
-import { buildQuery, emptyContext, median } from "./conversation-service";
+import { buildQuery, emptyContext } from "./conversation-service";
 import { parseIntent } from "./intent-parser";
 
 /** Shown in the assistant's information section (PRD §7.5). */
@@ -79,7 +79,7 @@ function respondSearch(intent, context, catalogue) {
 
   const def = CATEGORY_DEFS[q.category];
   const filters = { minPrice: q.minPrice, maxPrice: q.maxPrice, minRating: q.minRating };
-  let matches = inCategory(catalogue, def, { ...filters, colour: q.colour });
+  const matches = inCategory(catalogue, def, { ...filters, colour: q.colour });
 
   // Colour is only filterable where the product data has it. Say so instead of silently ignoring it.
   if (q.colour && matches.length === 0) {

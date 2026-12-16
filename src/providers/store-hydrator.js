@@ -11,6 +11,8 @@ import { STORAGE_KEYS } from "@/lib/constants";
 export function StoreHydrator() {
   useEffect(() => {
     persistedStores.forEach((store) => store.persist.rehydrate());
+    // Lets automated browser tests wait until the app is interactive instead of guessing with timeouts.
+    document.documentElement.dataset.appReady = "true";
 
     const keys = new Set(Object.values(STORAGE_KEYS));
     const onStorage = (event) => {

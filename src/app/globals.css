@@ -8,6 +8,7 @@
   --color-ink: #1b2430;
   --color-ink-soft: #4b5563;
   --color-line: #e2ded6;
+  --color-field: #858585; /* form-field borders: at least 3:1 against the page (WCAG 1.4.11) */
   --color-brand-50: #e6f4f2;
   --color-brand-600: #0f766e;
   --color-brand-700: #0b5f59;
@@ -46,4 +47,20 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Form controls get a border that meets non-text contrast. `:where` keeps this easy to override, and
+   an invalid field switches to the error colour. */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  border-color: var(--color-field);
+}
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+/* Placeholders must stay readable (Tailwind's default fades them below 4.5:1). */
+::placeholder {
+  color: var(--color-ink-soft);
+  opacity: 1;
 }

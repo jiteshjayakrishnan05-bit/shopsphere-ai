@@ -12,6 +12,7 @@ import { useRecAnalyticsStore } from "./recommendation-analytics-store";
 import { useAssistantStore } from "./assistant-store";
 import { useAdminProductsStore } from "./admin-products-store";
 import { useReviewsStore } from "./reviews-store";
+import { useProfileStore } from "./profile-store";
 
 /** Every persisted store, so hydration and cross-tab sync can treat them uniformly. */
 export const persistedStores = [
@@ -29,6 +30,7 @@ export const persistedStores = [
   useAssistantStore,
   useAdminProductsStore,
   useReviewsStore,
+  useProfileStore,
 ];
 
 export {
@@ -46,6 +48,7 @@ export {
   useAssistantStore,
   useAdminProductsStore,
   useReviewsStore,
+  useProfileStore,
 };
 export { selectCartCount, selectProductQuantity, clampQuantity, lineIdOf } from "./cart-store";
 export { ordersForUser } from "./orders-store";

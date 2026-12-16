@@ -53,4 +53,5 @@ export const STORAGE_KEYS = Object.freeze({
   assistant: "shopsphere-assistant",
   adminProducts: "shopsphere-admin-products",
   reviews: "shopsphere-reviews",
+  profiles: "shopsphere-profiles",
 });

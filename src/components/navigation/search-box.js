@@ -7,7 +7,7 @@ import { Clock, Search, Tag, TrendingUp, X } from "lucide-react";
 import { POPULAR_SEARCHES } from "@/lib/constants";
 import { queryKeys } from "@/lib/query-keys";
 import { sanitizeSearchQuery } from "@/lib/validators";
-import { formatCategory, formatPrice } from "@/lib/formatters";
+import { formatPrice } from "@/lib/formatters";
 import { searchProducts } from "@/services/api/product-api";
 import { useCategories } from "@/hooks/use-products";
 import { useDebounce } from "@/hooks/use-debounce";

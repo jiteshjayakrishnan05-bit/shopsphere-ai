@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ShoppingCart, Star, X } from "lucide-react";
 import { useDialogA11y } from "@/hooks/use-dialog-a11y";
 import { formatCategory, formatPrice, truncate } from "@/lib/formatters";
 import { LOW_STOCK_THRESHOLD } from "@/lib/constants";
+import { ProductImage } from "@/components/common/product-image";
 
 /**
  * Quick View modal (accessible dialog: focus trap, Escape, focus restore, mobile friendly).
@@ -26,7 +26,7 @@ export function QuickView({ product, hasOptions, canAdd, atLimit, onAdd, onClose
         </button>
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="relative aspect-square overflow-hidden rounded-lg bg-surface-muted">
-            {product.thumbnail && <Image src={product.thumbnail} alt={product.title} fill sizes="(min-width: 640px) 300px, 90vw" className="object-contain" />}
+            <ProductImage src={product.thumbnail} alt={product.title} sizes="(min-width: 640px) 300px, 90vw" />
           </div>
           <div>
             <p className="text-xs text-ink-soft">{formatCategory(product.category)}</p>

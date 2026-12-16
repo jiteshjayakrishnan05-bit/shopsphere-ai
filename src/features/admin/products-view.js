@@ -12,7 +12,7 @@ import { ErrorState } from "@/components/feedback/error-state";
 import { Skeleton } from "@/components/feedback/skeleton";
 import { Pagination } from "@/features/products/pagination";
 import { filterAdminProducts, referencedProductIds } from "./admin-metrics";
-import { PageHeader, btnGhost, btnPrimary, inputCls } from "./admin-ui";
+import { PageHeader, btnPrimary, inputCls } from "./admin-ui";
 
 const PAGE_SIZE = 25;
 const SAVED = "Changes saved locally in this demo.";

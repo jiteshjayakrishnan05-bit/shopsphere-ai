@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { AlertTriangle, Bookmark, Trash2, X } from "lucide-react";
 import { formatPrice } from "@/lib/formatters";
 import { QuantitySelector } from "@/components/common/quantity-selector";
+import { ProductImage } from "@/components/common/product-image";
 
 /** One cart row with status banners (price change, stock, unavailable) and actions. */
 export function CartLine({ line, notice, onDismissNotice, onQuantity, onRemove, onSave, onAcceptPrice }) {
@@ -16,8 +16,8 @@ export function CartLine({ line, notice, onDismissNotice, onQuantity, onRemove, 
   return (
     <li className="rounded-[var(--radius-card)] border border-line bg-surface p-4">
       <div className="flex gap-4">
-        <Link href={`/products/${item.productId}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
-          {snapshot.thumbnail && <Image src={snapshot.thumbnail} alt="" fill sizes="96px" className="object-contain" />}
+        <Link href={`/products/${item.productId}`} aria-hidden="true" tabIndex={-1} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
+          <ProductImage src={snapshot.thumbnail} sizes="96px" />
         </Link>
         <div className="min-w-0 flex-1">
           <Link href={`/products/${item.productId}`} className="line-clamp-2 font-medium hover:underline">
