@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { cartItem, hydrateStores, rawProduct, renderWithClient, stubProductApi } from "../helpers";
 import { useAddressesStore, useAdminProductsStore, useAuthStore, useCartStore, useCheckoutStore, useOrdersStore } from "@/store";
@@ -26,7 +26,6 @@ function seed({ cart = [cartItem(1, 2)], step = 0, data = {}, routes = { 1: rawP
   stubProductApi(routes);
 }
 afterEach(() => vi.unstubAllGlobals());
-const heading = () => screen.findByRole("heading", { level: 2, name: /^(Customer|Address|Delivery|Summary|Payment|Confirmation)$/ });
 const filled = { customer: { name: "Asha Rao", email: "asha@example.com", phone: "9876543210" }, address, deliveryId: "standard" };
 
 describe("CheckoutFlow", () => {

@@ -23,7 +23,7 @@ describe("Quick View", () => {
   it("opens an accessible dialog, adds to cart, and closes with Escape", async () => {
     render(<ProductCard product={card(1)} />);
     await userEvent.click(screen.getByRole("button", { name: "Quick view Product 1" }));
-    const dialog = screen.getByRole("dialog");
+    const dialog = await screen.findByRole("dialog"); // Quick View loads as a separate chunk
     expect(dialog).toHaveAccessibleName("Product 1");
     expect(screen.getByRole("link", { name: "View full details" })).toHaveAttribute("href", "/products/1");
     const [add] = screen.getAllByRole("button", { name: "Add to cart" }).slice(-1);

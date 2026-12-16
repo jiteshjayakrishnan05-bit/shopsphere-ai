@@ -32,7 +32,7 @@ function seed({ viewed = [], wishlist = [], cart = [], terms = [], orders = [], 
   hydrateStores();
   stubProductApi(routes, [], withCatalogue ? catalogue : null);
 }
-const waitLoaded = () => waitFor(() => expect(screen.queryByLabelText("Loading recommendations")).not.toBeInTheDocument());
+const waitLoaded = () => waitFor(() => expect(screen.queryByLabelText(/Loading recommendations/)).not.toBeInTheDocument());
 afterEach(() => {
   vi.unstubAllGlobals();
   resetRecommendationProvider();
